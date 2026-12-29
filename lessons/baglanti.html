@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <h1>Ethernet, ARP ve anahtarın hafızası</h1>
+  <p class="lead">A ve B aynı anahtara bağlı. A başka bir ağdaki H’ye veri yollarken ilk çerçevede kimin adresi yazacak?</p>
+  <p class="src"><a href="../resources/slides/Chapter_5_V6.01_part2.pdf">Chapter 5 V6.01 part2 ↗</a> · <a href="../resources/slides/Chapter_5_V6.01_part1.pdf">Chapter 5 V6.01 part1 ↗</a></p>
+</header>
+<article class="lesson">
+  <section class="lsec" id="baglanti-1" data-min="3">
+    <h2>İlk atlamayı seç</h2>
+    <p>A, 192.168.1.10/24 adresinde olsun.</p>
+    <div class="box box--intuition"><strong>Sezgi</strong><p>H’nin 192.168.2.20 adresi yerel önekle eşleşmez. A yönlendirme tablosundaki varsayılan ağ geçidini (default gateway) seçer. IP hedefi H olarak kalır.</p></div>
+  </section>
+  <section class="lsec" id="baglanti-2" data-min="3">
+    <h2>Adres çözümle</h2>
+    <p>A, ağ geçidinin IP adresini bilir.</p>
+    <div class="box box--rule"><strong>Kural</strong><p>ARP önbelleği boşsa yerel ağda yayın (broadcast) yaparak bu IP’nin MAC adresini sorar. Yanıt veren ağ geçidinin MAC adresini Ethernet hedef alanına yazar.</p></div>
+    <div class="quiz" id="baglanti-test-1">
+      <p class="quiz__q">Anahtar boşken 2. porttan A → B geldi. Hangi kaydı öğrenir?</p>
+      <button class="quiz__opt">B → 2<span class="why">Hedef başka bir portta olabilir.</span></button>
+      <button class="quiz__opt" data-correct>A → 2<span class="why">Gelen port kaynağa giden yolu gösterir.</span></button>
+    </div>
+  </section>
+  <section class="lsec" id="baglanti-3" data-min="3">
+    <h2>Boş tablodan başla</h2>
+    <p>Anahtar (switch) ilk çerçeveyi 1 numaralı portta görürse kaynak A’yı oraya kaydeder.</p>
+    <div class="box box--example"><strong>Örnek</strong><p>Hedef bilinmiyorsa aynı VLAN’daki diğer uygun portlara kopyalar (flooding). Geçit 3’ten yanıt verince $A\to1$, $R\to3$ kayıtlarıyla dönüşü yalnızca 1’e yollar.</p></div>
+  </section>
+  <section class="lsec" id="baglanti-4" data-min="3">
+    <h2>İkinci yerel ağ</h2>
+    <p>Yönlendirici gelen çerçeveyi açar, TTL değerini azaltır ve çıkışta yeni bir çerçeve kurar.</p>
+    <div class="box box--trap"><strong>Dikkat</strong><p>H doğrudan bağlıysa kaynak MAC çıkış arayüzünündür. NAT yoksa IP kaynak ve hedefi korunur. ARP tablosunun dolu olması anahtarın portları öğrendiğini göstermez.</p></div>
+    <div class="quiz" id="baglanti-test-2">
+      <p class="quiz__q">Aynı alt ağdaki B için ARP hangi adresi arar?</p>
+      <button class="quiz__opt" data-correct>B’nin MAC adresini<span class="why">B doğrudan erişilebilir.</span></button>
+      <button class="quiz__opt">Geçidin MAC adresini<span class="why">Yerel teslimde geçit atlaması yoktur.</span></button>
+    </div>
+    <div data-exam-ref="odev-2020-q3"></div>
+  </section>
+</article>

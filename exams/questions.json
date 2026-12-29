@@ -1,0 +1,1402 @@
+{
+  "version": 2,
+  "topics": [
+    {
+      "id": "gecikme",
+      "title": "Bir paket ne kadar sürede varır?",
+      "lesson": "gecikme"
+    },
+    {
+      "id": "baglanti",
+      "title": "Ethernet, ARP ve anahtarın hafızası",
+      "lesson": "baglanti"
+    },
+    {
+      "id": "cidr",
+      "title": "IPv4 bloklarını böl ve rotayı seç",
+      "lesson": "cidr"
+    },
+    {
+      "id": "guvenilir-iletim",
+      "title": "Go-Back-N ve Selective Repeat",
+      "lesson": "guvenilir-iletim"
+    },
+    {
+      "id": "tcp",
+      "title": "TCP penceresi ve kayıp işaretleri",
+      "lesson": "tcp"
+    },
+    {
+      "id": "rota",
+      "title": "Dijkstra’dan BGP’ye rota seçimi",
+      "lesson": "rota"
+    },
+    {
+      "id": "web",
+      "title": "DNS ve HTTP için RTT bütçesi",
+      "lesson": "web"
+    },
+    {
+      "id": "kablosuz",
+      "title": "Kablosuz erişim ve sesin son teslim anı",
+      "lesson": "kablosuz"
+    },
+    {
+      "id": "guvenlik",
+      "title": "Bir mesaj için hangi güvence gerekir?",
+      "lesson": "guvenlik"
+    }
+  ],
+  "sources": {
+    "gecikme": "Chapter_1_V6.1.pdf",
+    "baglanti": "Chapter_5_V6.01_part2.pdf, Chapter_5_V6.01_part1.pdf",
+    "cidr": "Chapter_4_V6.11_part1.pdf",
+    "guvenilir-iletim": "Chapter_3_V6.01.pdf",
+    "tcp": "Chapter_3_V6.01.pdf",
+    "rota": "Chapter_4_V6.11_part2_1.pdf, Chapter_4_V6.11_part2_2.pdf, Chapter_4_V6.11_part3.pdf",
+    "web": "Chapter_2_V6.3.pdf",
+    "kablosuz": "Chapter_6_V6.0.pdf, Chapter_7_V6.0.pdf",
+    "guvenlik": "Chapter_8_V6.0.pdf"
+  },
+  "groups": [
+    {
+      "id": "final-2019",
+      "title": "CSE 208 · 2018–2019 bahar finali",
+      "exam": "final"
+    },
+    {
+      "id": "odev-2020",
+      "title": "CSE 208 · 2019–2020 bahar final ödevi",
+      "exam": "final"
+    },
+    {
+      "id": "vize-2021",
+      "title": "2020–2021 bahar vizesi",
+      "exam": "vize"
+    },
+    {
+      "id": "final-2025",
+      "title": "CSE 320 · 2025 bahar finali",
+      "exam": "final"
+    },
+    {
+      "id": "fotograf",
+      "title": "Sınav görselleri · dönem doğrulanamadı"
+    },
+    {
+      "id": "alistirma",
+      "title": "Alıştırma · CSE 320 slaytları",
+      "exam": "practice"
+    }
+  ],
+  "papers": [
+    {
+      "id": "final-2025",
+      "title": "2025 bahar finali",
+      "exam": "final",
+      "file": "exams/archive/final-2025.pdf"
+    },
+    {
+      "id": "final-answers-compnetworksfinal",
+      "title": "CSE 208 · final ödevi (yanıt klasöründeki kopya)",
+      "exam": "final",
+      "file": "exams/archive/final-answers/compnetworksfinal.pdf"
+    },
+    {
+      "id": "final-answers-photo-01",
+      "title": "Final yanıtları · 01",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-01.jpeg"
+    },
+    {
+      "id": "final-answers-photo-02",
+      "title": "Final yanıtları · 02",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-02.jpeg"
+    },
+    {
+      "id": "final-answers-photo-03",
+      "title": "Final yanıtları · 03",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-03.jpeg"
+    },
+    {
+      "id": "final-answers-photo-04",
+      "title": "Final yanıtları · 04",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-04.jpeg"
+    },
+    {
+      "id": "final-answers-photo-05",
+      "title": "Final yanıtları · 05",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-05.jpeg"
+    },
+    {
+      "id": "final-answers-photo-06",
+      "title": "Final yanıtları · 06",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-06.jpeg"
+    },
+    {
+      "id": "final-answers-photo-07",
+      "title": "Final yanıtları · 07",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-07.jpeg"
+    },
+    {
+      "id": "final-answers-photo-08",
+      "title": "Final yanıtları · 08",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-08.jpeg"
+    },
+    {
+      "id": "final-answers-photo-09",
+      "title": "Final yanıtları · 09",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-09.jpeg"
+    },
+    {
+      "id": "final-answers-photo-10",
+      "title": "Final yanıtları · 10",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-10.jpeg"
+    },
+    {
+      "id": "final-answers-photo-11",
+      "title": "Final yanıtları · 11",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-11.jpeg"
+    },
+    {
+      "id": "final-answers-photo-12",
+      "title": "Final yanıtları · 12",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-12.jpeg"
+    },
+    {
+      "id": "final-answers-photo-13",
+      "title": "Final yanıtları · 13",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-13.jpeg"
+    },
+    {
+      "id": "final-answers-photo-14",
+      "title": "Final yanıtları · 14",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-14.jpeg"
+    },
+    {
+      "id": "final-answers-photo-15",
+      "title": "Final yanıtları · 15",
+      "exam": "final",
+      "file": "exams/archive/final-answers/photo-15.jpeg"
+    },
+    {
+      "id": "final-answers",
+      "title": "Final yanıtları · ZIP",
+      "exam": "final",
+      "file": "exams/archive/final-answers.zip"
+    },
+    {
+      "id": "final-homework-2020",
+      "title": "CSE 208 · 2019–2020 bahar final ödevi",
+      "exam": "final",
+      "file": "exams/archive/final-homework-2020.pdf"
+    },
+    {
+      "id": "final-recitation-2026",
+      "title": "2025–2026 final tekrarı",
+      "exam": "practice",
+      "file": "exams/archive/final-recitation-2026.pdf"
+    },
+    {
+      "id": "final-study-2025",
+      "title": "2025 bahar finali · çalışma kopyası",
+      "exam": "final",
+      "file": "exams/archive/final-study-2025.pdf"
+    },
+    {
+      "id": "midterm-2021",
+      "title": "2020–2021 bahar vizesi",
+      "exam": "vize",
+      "file": "exams/archive/midterm-2021.pdf"
+    },
+    {
+      "id": "mt-addition",
+      "title": "26B ek vize problemleri",
+      "exam": "practice",
+      "file": "exams/archive/mt-addition.pdf"
+    },
+    {
+      "id": "mt-example-answers",
+      "title": "26B örnek vize yanıtları",
+      "exam": "practice",
+      "file": "exams/archive/mt-example-answers.pdf"
+    },
+    {
+      "id": "mt-example",
+      "title": "26B örnek vize",
+      "exam": "practice",
+      "file": "exams/archive/mt-example.pdf"
+    },
+    {
+      "id": "phoy-photo-01",
+      "title": "Sınav ve çözüm fotoğrafları · 01",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-01.jpeg"
+    },
+    {
+      "id": "phoy-photo-02",
+      "title": "Sınav ve çözüm fotoğrafları · 02",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-02.jpeg"
+    },
+    {
+      "id": "phoy-photo-03",
+      "title": "Sınav ve çözüm fotoğrafları · 03",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-03.jpeg"
+    },
+    {
+      "id": "phoy-photo-04",
+      "title": "Sınav ve çözüm fotoğrafları · 04",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-04.jpeg"
+    },
+    {
+      "id": "phoy-photo-05",
+      "title": "Sınav ve çözüm fotoğrafları · 05",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-05.jpeg"
+    },
+    {
+      "id": "phoy-photo-06",
+      "title": "Sınav ve çözüm fotoğrafları · 06",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-06.jpeg"
+    },
+    {
+      "id": "phoy-photo-07",
+      "title": "Sınav ve çözüm fotoğrafları · 07",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-07.jpeg"
+    },
+    {
+      "id": "phoy-photo-08",
+      "title": "Sınav ve çözüm fotoğrafları · 08",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-08.jpeg"
+    },
+    {
+      "id": "phoy-photo-09",
+      "title": "Sınav ve çözüm fotoğrafları · 09",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-09.jpeg"
+    },
+    {
+      "id": "phoy-photo-10",
+      "title": "Sınav ve çözüm fotoğrafları · 10",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-10.jpeg"
+    },
+    {
+      "id": "phoy-photo-11",
+      "title": "Sınav ve çözüm fotoğrafları · 11",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-11.jpeg"
+    },
+    {
+      "id": "phoy-photo-12",
+      "title": "Sınav ve çözüm fotoğrafları · 12",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-12.jpeg"
+    },
+    {
+      "id": "phoy-photo-13",
+      "title": "Sınav ve çözüm fotoğrafları · 13",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-13.jpeg"
+    },
+    {
+      "id": "phoy-photo-14",
+      "title": "CSE 208 · 2019 bahar finali · fotoğraf 14",
+      "exam": "final",
+      "file": "exams/archive/phoy/photo-14.jpeg"
+    },
+    {
+      "id": "phoy-photo-15",
+      "title": "CSE 208 · 2019 bahar finali · fotoğraf 15",
+      "exam": "final",
+      "file": "exams/archive/phoy/photo-15.jpeg"
+    },
+    {
+      "id": "phoy-photo-16",
+      "title": "CSE 208 · 2019 bahar finali · fotoğraf 16",
+      "exam": "final",
+      "file": "exams/archive/phoy/photo-16.jpeg"
+    },
+    {
+      "id": "phoy-photo-17",
+      "title": "Sınav ve çözüm fotoğrafları · 17",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-17.jpeg"
+    },
+    {
+      "id": "phoy-photo-18",
+      "title": "CSE 208 · 2019 bahar finali · fotoğraf 18",
+      "exam": "final",
+      "file": "exams/archive/phoy/photo-18.jpeg"
+    },
+    {
+      "id": "phoy-photo-19",
+      "title": "Sınav ve çözüm fotoğrafları · 19",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-19.jpeg"
+    },
+    {
+      "id": "phoy-photo-20",
+      "title": "Sınav ve çözüm fotoğrafları · 20",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-20.jpeg"
+    },
+    {
+      "id": "phoy-photo-21",
+      "title": "Sınav ve çözüm fotoğrafları · 21",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-21.jpeg"
+    },
+    {
+      "id": "phoy-photo-22",
+      "title": "CSE 208 · 2019 bahar finali · fotoğraf 22",
+      "exam": "final",
+      "file": "exams/archive/phoy/photo-22.jpeg"
+    },
+    {
+      "id": "phoy-photo-23",
+      "title": "Sınav ve çözüm fotoğrafları · 23",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-23.jpeg"
+    },
+    {
+      "id": "phoy-photo-24",
+      "title": "Sınav ve çözüm fotoğrafları · 24",
+      "exam": "other",
+      "file": "exams/archive/phoy/photo-24.jpeg"
+    }
+  ],
+  "questions": [
+    {
+      "id": "final-2019-q1",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "baglanti"
+      ],
+      "lang": "en",
+      "stem": "Only X and Y are transmitted. To correct one bit error automatically, find the data and redundancy bit counts, minimum Hamming distance, one code assignment and the number of detectable bit errors. Choose an OSI layer for error detection/correction and justify in at most two sentences.",
+      "paper": "exams/archive/phoy/photo-22.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 1",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 1 · photo-22.jpeg",
+      "exam": "final",
+      "number": "1"
+    },
+    {
+      "id": "final-2019-q2",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "cidr"
+      ],
+      "lang": "en",
+      "stem": "Which solution connects all home computers to the Internet with one public IP? A) BGP B) ARP C) NAT D) ATM E) IRC",
+      "paper": "exams/archive/phoy/photo-22.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 2",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 2 · photo-22.jpeg",
+      "exam": "final",
+      "number": "2"
+    },
+    {
+      "id": "final-2019-q3",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "rota"
+      ],
+      "lang": "en",
+      "stem": "Classify as link state or distance vector: faster convergence, used by OSPF, uses Dijkstra, keeps only neighbor state, uses Bellman-Ford, count to infinity.",
+      "paper": "exams/archive/phoy/photo-22.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 3",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 3 · photo-22.jpeg",
+      "exam": "final",
+      "number": "3"
+    },
+    {
+      "id": "final-2019-q4",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "rota"
+      ],
+      "lang": "en",
+      "stem": "Give one important reason in one sentence why LS and DV shortest-path algorithms are not directly applied between autonomous systems.",
+      "paper": "exams/archive/phoy/photo-22.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 4",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 4 · photo-22.jpeg",
+      "exam": "final",
+      "number": "4"
+    },
+    {
+      "id": "final-2019-q5",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "baglanti"
+      ],
+      "lang": "en",
+      "stem": "Match multiplexing, encoding, modulation, framing and media access to digital-to-analog conversion, datagram encapsulation into a bit stream, control of the next frame, bit stream conversion to digital signal and gathering data from multiple sockets. Mark data link operations.",
+      "paper": "exams/archive/phoy/photo-22.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 5",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 5 · photo-22.jpeg",
+      "exam": "final",
+      "number": "5"
+    },
+    {
+      "id": "final-2019-q6",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "baglanti"
+      ],
+      "lang": "en",
+      "stem": "Where are the above layer 2 operations implemented? A) Network interface card B) Repeater C) Operating system kernel D) Hub E) Splitter",
+      "paper": "exams/archive/phoy/photo-22.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 6",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 6 · photo-22.jpeg",
+      "exam": "final",
+      "number": "6"
+    },
+    {
+      "id": "final-2019-q7",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "guvenlik"
+      ],
+      "lang": "en",
+      "stem": "Match intrusion detection system, public-key cryptography, one-time pad, hashing algorithms and IPsec with data integrity, 100% confidentiality, network-layer security, secure symmetric-key sharing and DDoS prevention.",
+      "paper": "exams/archive/phoy/photo-22.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 7",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 7 · photo-22.jpeg",
+      "exam": "final",
+      "number": "7"
+    },
+    {
+      "id": "final-2019-q8",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "kablosuz"
+      ],
+      "lang": "en",
+      "stem": "What is QoS? Just write the words.",
+      "paper": "exams/archive/phoy/photo-15.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 8",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 8 · photo-15.jpeg",
+      "exam": "final",
+      "number": "8"
+    },
+    {
+      "id": "final-2019-q9",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "guvenilir-iletim",
+        "tcp"
+      ],
+      "lang": "en",
+      "stem": "Match stop-and-wait, Go-Back-N, three-way handshake, fast retransmit, slow start, fast recovery and AIMD to optimum window search, faster initial growth, increased utilization, connection establishment, smaller reduction before timeout, timeout avoidance and simplest guaranteed in-order delivery. Identify the OSI layer.",
+      "paper": "exams/archive/phoy/photo-15.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 9",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 9 · photo-15.jpeg",
+      "exam": "final",
+      "number": "9"
+    },
+    {
+      "id": "final-2019-q10",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "kablosuz"
+      ],
+      "lang": "en",
+      "stem": "A full 2 Kb token bucket fills at 1 Kbps. A 1 Kb packet arrives at time zero and a 0.5 Kb packet at 200 ms. Find the bucket contents just before the second arrival and at 400 ms.",
+      "paper": "exams/archive/phoy/photo-15.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 10",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 10 · photo-15.jpeg",
+      "exam": "final",
+      "number": "10"
+    },
+    {
+      "id": "final-2019-q11",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "baglanti"
+      ],
+      "lang": "en",
+      "stem": "After five consecutive Ethernet collisions, which K cannot occur in exponential backoff? A) 1 B) 5 C) 30 D) 33 E) 22",
+      "paper": "exams/archive/phoy/photo-15.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 11",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 11 · photo-15.jpeg",
+      "exam": "final",
+      "number": "11"
+    },
+    {
+      "id": "final-2019-q12",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "baglanti"
+      ],
+      "lang": "en",
+      "stem": "Select all disadvantages of token ring topology: single point of failure, security problems, collisions, complex implementation, unfairness. Which OSI layer handles this topology?",
+      "paper": "exams/archive/phoy/photo-15.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 12",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 12 · photo-15.jpeg",
+      "exam": "final",
+      "number": "12"
+    },
+    {
+      "id": "final-2019-q13",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "baglanti"
+      ],
+      "lang": "en",
+      "stem": "Use the diagram on page 2 (photo-15.jpeg). Two subnets are separated by a router. ARP and routing tables are current, switch tables empty. A sends to H at 0.1, H to A at 0.3, B to G at 0.5. Fill SW1–SW6 MAC/interface tables at 0.2, 0.4 and 0.6 after each transfer completes.",
+      "paper": "exams/archive/phoy/photo-16.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 13",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 13 · photo-16.jpeg",
+      "exam": "final",
+      "number": "13"
+    },
+    {
+      "id": "final-2019-q14",
+      "group": "final-2019",
+      "type": "open",
+      "topics": [
+        "rota"
+      ],
+      "lang": "en",
+      "stem": "Execute Dijkstra at C on the pictured graph. Fill in the added node, distance D(v) and previous node p(v) at every iteration.",
+      "paper": "exams/archive/phoy/photo-14.jpeg",
+      "label": "CSE 208 · 2019 bahar finali · Soru 14",
+      "ref": "CSE 208 · 2019 bahar finali · Soru 14 · photo-14.jpeg",
+      "exam": "final",
+      "number": "14"
+    },
+    {
+      "id": "fotograf-q15",
+      "group": "fotograf",
+      "type": "open",
+      "topics": [
+        "tcp"
+      ],
+      "lang": "en",
+      "stem": "Use the window graph to identify the algorithm, slow start and congestion avoidance intervals, loss indicators after rounds 16 and 22, ssthresh in rounds 1, 18 and 24 and the round sending segment 420. [Part j is cut off.]",
+      "paper": "exams/archive/phoy/photo-02.jpeg",
+      "label": "Sınav görseli 02",
+      "ref": "Sınav görseli 02 · photo-02.jpeg"
+    },
+    {
+      "id": "fotograf-q16",
+      "group": "fotograf",
+      "type": "open",
+      "topics": [
+        "rota"
+      ],
+      "lang": "en",
+      "stem": "AS2 uses OSPF, AS1 and AS3 use RIP. Inter-AS routing uses eBGP and iBGP. From which protocol does each of 3b, 1c, 2a, 2c and 1d learn about x in the diagram?",
+      "paper": "exams/archive/phoy/photo-03.jpeg",
+      "label": "Sınav görseli 03",
+      "ref": "Sınav görseli 03 · photo-03.jpeg"
+    },
+    {
+      "id": "fotograf-q17",
+      "group": "fotograf",
+      "type": "open",
+      "topics": [
+        "tcp"
+      ],
+      "lang": "en",
+      "stem": "Write two example cases where UDP is more preferable than TCP.",
+      "paper": "exams/archive/phoy/photo-04.jpeg",
+      "label": "Sınav görseli 04",
+      "ref": "Sınav görseli 04 · photo-04.jpeg"
+    },
+    {
+      "id": "fotograf-q18",
+      "group": "fotograf",
+      "type": "open",
+      "topics": [
+        "baglanti"
+      ],
+      "lang": "en",
+      "stem": "Name two network devices that do not implement the link layer and two devices from different layers that do implement it.",
+      "paper": "exams/archive/phoy/photo-04.jpeg",
+      "label": "Sınav görseli 04",
+      "ref": "Sınav görseli 04 · photo-04.jpeg"
+    },
+    {
+      "id": "fotograf-q19",
+      "group": "fotograf",
+      "type": "open",
+      "topics": [
+        "web"
+      ],
+      "lang": "en",
+      "stem": "DNS RTTs are 3 and 50 ms. Web RTT is 59 ms. Neglect transmission times and compare non-persistent serial HTTP, non-persistent HTTP with four parallel connections and persistent HTTP with four parallel connections. [The source mentions both 9 referenced and 8 additional objects.]",
+      "paper": "exams/archive/phoy/photo-05.jpeg",
+      "label": "Sınav görseli 05",
+      "ref": "Sınav görseli 05 · photo-05.jpeg"
+    },
+    {
+      "id": "fotograf-q20",
+      "group": "fotograf",
+      "type": "open",
+      "topics": [
+        "gecikme",
+        "cidr"
+      ],
+      "lang": "en",
+      "stem": "A sends a 2200-byte IP packet with 20-byte header over two 600 km links. MTUs are 900 and 500 bytes, rates 10 and 5 Mbps, propagation speed $2×10^5$ km/s. Calculate transfer time for each packet ignoring queue and processing delays.",
+      "paper": "exams/archive/phoy/photo-09.jpeg",
+      "label": "Sınav görseli 09",
+      "ref": "Sınav görseli 09 · photo-09.jpeg"
+    },
+    {
+      "id": "fotograf-q21",
+      "group": "fotograf",
+      "type": "open",
+      "topics": [
+        "cidr"
+      ],
+      "lang": "en",
+      "stem": "The ISP specifies 155.67.221.0/18. Both 155.67.220.1 and 155.67.221.1 are valid. Identify the addressing problem and real block, assign four building subnets and find the largest remaining CIDR block. [Building sizes are outside the screenshot.]",
+      "paper": "exams/archive/phoy/photo-11.jpeg",
+      "label": "Sınav görseli 11",
+      "ref": "Sınav görseli 11 · photo-11.jpeg"
+    },
+    {
+      "id": "fotograf-q22",
+      "group": "fotograf",
+      "type": "open",
+      "topics": [
+        "rota"
+      ],
+      "lang": "en",
+      "stem": "Execute Dijkstra at node I. For each iteration record the newest node N, distance D(v) and predecessor p(v). Undirected edges: BC 5, CD 7, BE 4, EF 2, CF 2, FD 3, DG 2, FG 8, EH 6, HF 3, FI 4, IG 9, GJ 5, HI 7, IJ 2, IK 1, KJ 6.",
+      "paper": "exams/archive/phoy/photo-01.jpeg",
+      "label": "Sınav görseli 01",
+      "ref": "Sınav görseli 01 · photo-01.jpeg"
+    },
+    {
+      "id": "fotograf-q23",
+      "group": "fotograf",
+      "type": "open",
+      "topics": [
+        "cidr"
+      ],
+      "lang": "en",
+      "stem": "Use the routing table to explain how the router handles A (192.168.20.5 → 192.168.30.50), B (192.168.214.20 → 192.168.22.3) and C (127.0.0.1 → 192.168.115.254). [Only the first rows of the table are visible.]",
+      "paper": "exams/archive/phoy/photo-08.jpeg",
+      "label": "Sınav görseli 08",
+      "ref": "Sınav görseli 08 · photo-08.jpeg"
+    },
+    {
+      "id": "odev-2020-q1",
+      "type": "open",
+      "group": "odev-2020",
+      "exam": "final",
+      "lang": "en",
+      "number": "1",
+      "label": "CSE 208 · 2019–2020 bahar final ödevi · Soru 1",
+      "ref": "CSE 208 · 2019–2020 bahar final ödevi · Soru 1 · s. 2",
+      "paper": "exams/archive/final-homework-2020.pdf#page=2",
+      "topics": [
+        "guvenilir-iletim",
+        "gecikme"
+      ],
+      "stem": "There is a connection where distance between sender and receiver is 200 kms. We want to transfer a file of size 10^4 bytes. Assume that there is a 40 bytes header for each segment and maximum segment size is 1250 bytes. The losses occur where data segment 5 and ACK segment 3 are sent on their first transmission. All the data and ACK segments except these 2 segments are sending to receiver without loss. Calculate how long does it take to transfer whole file and to receive last ACK for receiver by using Go-Back-N algorithm with window size N=4 by assuming the connection speed is 10 Mbps and propagation speed is 1x10^5 km/s. Timeout is 10 ms and is started when every time the sender window is slided. Draw the timeline. Show all data and ACK segments on drawing in detail."
+    },
+    {
+      "id": "odev-2020-q2",
+      "type": "open",
+      "group": "odev-2020",
+      "exam": "final",
+      "lang": "en",
+      "number": "2",
+      "label": "CSE 208 · 2019–2020 bahar final ödevi · Soru 2",
+      "ref": "CSE 208 · 2019–2020 bahar final ödevi · Soru 2 · s. 3",
+      "paper": "exams/archive/final-homework-2020.pdf#page=3",
+      "topics": [
+        "cidr"
+      ],
+      "stem": "Target Network Next Hop 139.179.222.0/25 R1 139.179.128.0/17 R2 139.179.120.0/21 R3 193.179.216.0/21 R4 139.179.0.0/16 R5 According to routing table above, which output ports are IP packets with destination addresses below routed to? Show your work in detail. i. 139.179.60.1 ii. 139.179.226.4 iii. 139.179.124.55 iv. 139.179.223.18 v. 139.179.127.222"
+    },
+    {
+      "id": "odev-2020-q3",
+      "type": "open",
+      "group": "odev-2020",
+      "exam": "final",
+      "lang": "en",
+      "number": "3",
+      "label": "CSE 208 · 2019–2020 bahar final ödevi · Soru 3",
+      "ref": "CSE 208 · 2019–2020 bahar final ödevi · Soru 3 · s. 4",
+      "paper": "exams/archive/final-homework-2020.pdf#page=4",
+      "topics": [
+        "baglanti"
+      ],
+      "stem": "Consider the network diagram above. There are two subnets separated by a router, namely subnet-1 and subnet-2. In each subnet there is a multi-switch architecture. There are 8 PCs with MAC addresses MAC-A, MAC-B, …, MAC-H. The MAC address of the subnet-1 adapter of the router is MAC-R1 and MAC address of the subnet-1 adapter of the router is MAC-R2. All switches have three interfaces numbered as 1,2 and 3. At t = 0, assume the following: • ARP tables of all PCs are up-to-date. • ARP tables of both router adapters are up-to-date. • Forwarding (Mac address) tables of all switches are empty. • All PCs know the IP address of the router and their subnet mask. The routing table at the router is up-to-date. • All PCs and the router know the IP addresses of all other PCs. Hence, there is no need for a DNS lookup. a. (9 points) At t = 0.1, PC-A sends an IP segment to PC-H. At t = 0.11, the segment is received by PC-H. What is the state of the forwarding tables of switches at t = 0.2; i.e. after all packet propagation, forwarding, processing in the network is completed. Fill the following tables. b. (9 points) After the packet transmission mentioned in the previous part is completed, at t = 0.3, PC-H sends an IP segment to PC-A. At t = 0.31, the segment is received by PC-A. What is the state of the forwarding tables of switches at t = 0.4; i.e. after all packet propagation, forwarding, processing in the network is completed. Fill the following tables. c. (9 points) After both packet transmission mentioned in the previous parts are completed, at t = 0.5, PC-B sends an IP segment to PC-G. At t = 0.51, the segment is received by PC-G. What is the state of the forwarding tables of switches at t = 0.6; i.e. after all packet propagation, forwarding, processing in the network is completed. Fill the following tables."
+    },
+    {
+      "id": "odev-2020-q4",
+      "type": "open",
+      "group": "odev-2020",
+      "exam": "final",
+      "lang": "en",
+      "number": "4",
+      "label": "CSE 208 · 2019–2020 bahar final ödevi · Soru 4",
+      "ref": "CSE 208 · 2019–2020 bahar final ödevi · Soru 4 · s. 6",
+      "paper": "exams/archive/final-homework-2020.pdf#page=6",
+      "topics": [
+        "cidr"
+      ],
+      "stem": "Write the appropriate command name for the following blank places about router in Packet Tracer. 1) Enter into privileged EXEC mode? _____________________ 2) Enter into global configuration mode? _____________________ 3) Negate the command? _____________________ 4) Enable the interface? _____________________ 5) To prevent console messages from interrupting commands? _____________________"
+    },
+    {
+      "id": "odev-2020-q5",
+      "type": "open",
+      "group": "odev-2020",
+      "exam": "final",
+      "lang": "en",
+      "number": "5",
+      "label": "CSE 208 · 2019–2020 bahar final ödevi · Soru 5",
+      "ref": "CSE 208 · 2019–2020 bahar final ödevi · Soru 5 · s. 7",
+      "paper": "exams/archive/final-homework-2020.pdf#page=7",
+      "topics": [
+        "rota"
+      ],
+      "stem": "Execute the Dijkstra algorithm at node C for the network shown below by filling in the following table. In the table, you need to give both the distance D(v) and previous node p(v)."
+    },
+    {
+      "id": "odev-2020-q6",
+      "type": "open",
+      "group": "odev-2020",
+      "exam": "final",
+      "lang": "en",
+      "number": "6",
+      "label": "CSE 208 · 2019–2020 bahar final ödevi · Soru 6",
+      "ref": "CSE 208 · 2019–2020 bahar final ödevi · Soru 6 · s. 8",
+      "paper": "exams/archive/final-homework-2020.pdf#page=8",
+      "topics": [
+        "tcp"
+      ],
+      "stem": "Write at least 5 parameters that are dynamically determined by TCP at run-time."
+    },
+    {
+      "id": "odev-2020-q7",
+      "type": "open",
+      "group": "odev-2020",
+      "exam": "final",
+      "lang": "en",
+      "number": "7",
+      "label": "CSE 208 · 2019–2020 bahar final ödevi · Soru 7",
+      "ref": "CSE 208 · 2019–2020 bahar final ödevi · Soru 7 · s. 8",
+      "paper": "exams/archive/final-homework-2020.pdf#page=8",
+      "topics": [
+        "baglanti",
+        "cidr"
+      ],
+      "stem": "Write at least 2 strict reasons on why we still need an IP address and why MAC-based intra/inter-domain routing is not a good idea and not feasible while all modern network cards already provide a unique MAC address ready for communication."
+    },
+    {
+      "id": "odev-2020-q8",
+      "type": "open",
+      "group": "odev-2020",
+      "exam": "final",
+      "lang": "en",
+      "number": "8",
+      "label": "CSE 208 · 2019–2020 bahar final ödevi · Soru 8",
+      "ref": "CSE 208 · 2019–2020 bahar final ödevi · Soru 8 · s. 8",
+      "paper": "exams/archive/final-homework-2020.pdf#page=8",
+      "topics": [
+        "rota"
+      ],
+      "stem": "Why simple shortest-path routing is not enough with BGP? (Maximum 2 sentences)"
+    },
+    {
+      "id": "odev-2020-q9",
+      "type": "open",
+      "group": "odev-2020",
+      "exam": "final",
+      "lang": "en",
+      "number": "9",
+      "label": "CSE 208 · 2019–2020 bahar final ödevi · Soru 9",
+      "ref": "CSE 208 · 2019–2020 bahar final ödevi · Soru 9 · s. 8",
+      "paper": "exams/archive/final-homework-2020.pdf#page=8",
+      "topics": [
+        "rota"
+      ],
+      "stem": "Write at least 3 parameters that can be set by BGP administrators to set-up BGP."
+    },
+    {
+      "id": "odev-2020-q10",
+      "type": "open",
+      "group": "odev-2020",
+      "exam": "final",
+      "lang": "en",
+      "number": "10",
+      "label": "CSE 208 · 2019–2020 bahar final ödevi · Soru 10",
+      "ref": "CSE 208 · 2019–2020 bahar final ödevi · Soru 10 · s. 8",
+      "paper": "exams/archive/final-homework-2020.pdf#page=8",
+      "topics": [
+        "kablosuz"
+      ],
+      "stem": "Clearly explain “hidden terminal problem” and “exposed terminal problem” and their solutions in your own words and own understanding (each one with maximum 5 sentences)."
+    },
+    {
+      "id": "vize-2021-q1",
+      "type": "open",
+      "group": "vize-2021",
+      "exam": "vize",
+      "lang": "en",
+      "number": "1",
+      "label": "2020–2021 bahar vizesi · Soru 1",
+      "ref": "2020–2021 bahar vizesi · Soru 1 · s. 1",
+      "paper": "exams/archive/midterm-2021.pdf#page=1",
+      "topics": [
+        "gecikme"
+      ],
+      "stem": "Guess the most widely used network protocol. Provide a strict reasoning for your answer."
+    },
+    {
+      "id": "vize-2021-q2",
+      "type": "open",
+      "group": "vize-2021",
+      "exam": "vize",
+      "lang": "en",
+      "number": "2",
+      "label": "2020–2021 bahar vizesi · Soru 2",
+      "ref": "2020–2021 bahar vizesi · Soru 2 · s. 1",
+      "paper": "exams/archive/midterm-2021.pdf#page=1",
+      "topics": [
+        "gecikme"
+      ],
+      "stem": "Which is used in Internet: Packet or circuit switching? Write two important reasons."
+    },
+    {
+      "id": "vize-2021-q3",
+      "type": "open",
+      "group": "vize-2021",
+      "exam": "vize",
+      "lang": "en",
+      "number": "3",
+      "label": "2020–2021 bahar vizesi · Soru 3",
+      "ref": "2020–2021 bahar vizesi · Soru 3 · s. 2",
+      "paper": "exams/archive/midterm-2021.pdf#page=2",
+      "topics": [
+        "gecikme"
+      ],
+      "stem": "Sender and receiver are 1000 km apart. Calculate RTT at a propagation speed of $2×10^5$ km/s. Neglect queue and processing delay."
+    },
+    {
+      "id": "vize-2021-q4",
+      "type": "open",
+      "group": "vize-2021",
+      "exam": "vize",
+      "lang": "en",
+      "number": "4",
+      "label": "2020–2021 bahar vizesi · Soru 4",
+      "ref": "2020–2021 bahar vizesi · Soru 4 · s. 2",
+      "paper": "exams/archive/midterm-2021.pdf#page=2",
+      "topics": [
+        "guvenilir-iletim",
+        "gecikme"
+      ],
+      "stem": "Transfer $10^4$ bytes with a 40-byte header per segment, maximum segment size 1500 bytes and 5 Mbps rate. Find the minimum segment count and each transmission time. Draw the Selective Repeat timeline for N=6 if data 4 and ACK 2 are lost on their first transmissions. Each timer starts after sending and expires after 10 ms. Find the time until the last ACK."
+    },
+    {
+      "id": "vize-2021-q5",
+      "type": "open",
+      "group": "vize-2021",
+      "exam": "vize",
+      "lang": "en",
+      "number": "5",
+      "label": "2020–2021 bahar vizesi · Soru 5",
+      "ref": "2020–2021 bahar vizesi · Soru 5 · s. 3",
+      "paper": "exams/archive/midterm-2021.pdf#page=3",
+      "topics": [
+        "cidr"
+      ],
+      "stem": "Allocate four building subnets for 1605, 4000, 1022 and 1024 PCs from the stated block 200.55.180.0/18. Show the subnet addresses and the largest single CIDR block left available."
+    },
+    {
+      "id": "vize-2021-q6",
+      "type": "open",
+      "group": "vize-2021",
+      "exam": "vize",
+      "lang": "en",
+      "number": "6",
+      "label": "2020–2021 bahar vizesi · Soru 6",
+      "ref": "2020–2021 bahar vizesi · Soru 6 · s. 3",
+      "paper": "exams/archive/midterm-2021.pdf#page=3",
+      "topics": [
+        "cidr"
+      ],
+      "stem": "Which output ports are used for the five destinations? Show your work. Table on p. 4: 222.88.144.0/19 → R3, 222.88.0.0/16 → R4, 222.88.128.0/18 → R1, 222.88.160.0/21 → R5, 222.88.0.0/17 → R2. [Destination column cut off in scan.]"
+    },
+    {
+      "id": "final-2025-q1",
+      "type": "open",
+      "group": "final-2025",
+      "exam": "final",
+      "lang": "en",
+      "number": "1",
+      "label": "CSE 320 · 2025 bahar finali · Soru 1",
+      "ref": "CSE 320 · 2025 bahar finali · Soru 1 · s. 1",
+      "paper": "exams/archive/final-study-2025.pdf#page=1",
+      "topics": [
+        "baglanti",
+        "cidr",
+        "guvenilir-iletim",
+        "tcp",
+        "rota"
+      ],
+      "stem": "Fill in the blanks: protocol assigning IP addresses dynamically, IP field preventing loops, layer breaking files into smaller packets and reassembling them, reachability protocol between autonomous systems, TCP field for ordering data, device separating collision domains using MAC addresses, and TCP ___ control protecting the receiver’s buffer."
+    },
+    {
+      "id": "final-2025-q2",
+      "type": "open",
+      "group": "final-2025",
+      "exam": "final",
+      "lang": "en",
+      "number": "2",
+      "label": "CSE 320 · 2025 bahar finali · Soru 2",
+      "ref": "CSE 320 · 2025 bahar finali · Soru 2 · s. 1",
+      "paper": "exams/archive/final-study-2025.pdf#page=1",
+      "topics": [
+        "tcp",
+        "web"
+      ],
+      "stem": "List five key differences between TCP and UDP. Match DNS, Persistent HTTP, DHCP, Protocol field in the IP header and TCP to reliable communication with sequence numbers and ACKs, temporary IP assignment, name translation, transport protocol identification and multiple HTTP requests per connection (pp. 1–2)."
+    },
+    {
+      "id": "final-2025-q3",
+      "type": "open",
+      "group": "final-2025",
+      "exam": "final",
+      "lang": "en",
+      "number": "3",
+      "label": "CSE 320 · 2025 bahar finali · Soru 3",
+      "ref": "CSE 320 · 2025 bahar finali · Soru 3 · s. 2",
+      "paper": "exams/archive/final-study-2025.pdf#page=2",
+      "topics": [
+        "web"
+      ],
+      "stem": "A browser with no cached content or server IP loads an HTML page and three objects from one server using non-persistent HTTP/1.0. DNS takes 2 RTTs, TCP setup 1 RTT per connection and each request/response 1 RTT. Neglect file transmission. How many RTTs until the whole page loads? Show your reasoning."
+    },
+    {
+      "id": "final-2025-q4",
+      "type": "open",
+      "group": "final-2025",
+      "exam": "final",
+      "lang": "en",
+      "number": "4",
+      "label": "CSE 320 · 2025 bahar finali · Soru 4",
+      "ref": "CSE 320 · 2025 bahar finali · Soru 4 · s. 3",
+      "paper": "exams/archive/final-study-2025.pdf#page=3",
+      "topics": [
+        "tcp"
+      ],
+      "stem": "Sample RTTs in ms are 110, 120, 115, 130, 100. Start with EstimatedRTT 100 and DevRTT 5. Update EstimatedRTT with sample weight 0.125 and DevRTT with weight 0.25 on the absolute difference between sample and EstimatedRTT. Calculate final TimeoutInterval = EstimatedRTT + 4 × DevRTT. Show all intermediate steps."
+    },
+    {
+      "id": "final-2025-q5",
+      "type": "open",
+      "group": "final-2025",
+      "exam": "final",
+      "lang": "en",
+      "number": "5",
+      "label": "CSE 320 · 2025 bahar finali · Soru 5",
+      "ref": "CSE 320 · 2025 bahar finali · Soru 5 · s. 4",
+      "paper": "exams/archive/final-study-2025.pdf#page=4",
+      "topics": [
+        "web"
+      ],
+      "stem": "A user can access websites by IP but not by domain name. DNS is manually set to 192.168.1.1, the home router. Other network settings are valid. Which layer is likely malfunctioning? Which protocol resolves domain names? Suggest two troubleshooting steps."
+    },
+    {
+      "id": "final-2025-q6",
+      "type": "open",
+      "group": "final-2025",
+      "exam": "final",
+      "lang": "en",
+      "number": "6",
+      "label": "CSE 320 · 2025 bahar finali · Soru 6",
+      "ref": "CSE 320 · 2025 bahar finali · Soru 6 · s. 5",
+      "paper": "exams/archive/final-study-2025.pdf#page=5",
+      "topics": [
+        "tcp"
+      ],
+      "stem": "Uploads start fast then slow down dramatically. Wireshark shows multiple duplicate ACKs and retransmissions. What TCP mechanism likely causes the slowdown? How does TCP interpret duplicate ACKs? Which part of the algorithm kicks in and how does it behave?"
+    },
+    {
+      "id": "alistirma-1",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "gecikme"
+      ],
+      "sources": [
+        "gecikme"
+      ],
+      "stem": "800 baytlık bir paketin 8 Mbps hatta iletim süresi kaç ms?",
+      "options": [
+        "0,8",
+        "0,1",
+        "6,4",
+        "8"
+      ],
+      "answer": 0,
+      "why": "6400 bit / 8 milyon bit/s = 0,0008 s."
+    },
+    {
+      "id": "alistirma-2",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "gecikme"
+      ],
+      "sources": [
+        "gecikme"
+      ],
+      "stem": "Bir yönde 12 ms yayılma ve 3 ms veri iletimi var. ACK iletimi ihmal edilirse aynı yoldan onay ne zaman döner?",
+      "options": [
+        "15 ms",
+        "30 ms",
+        "24 ms",
+        "27 ms"
+      ],
+      "answer": 3,
+      "why": "Yayılma iki kez, veri iletimi bir kez sayılır."
+    },
+    {
+      "id": "alistirma-3",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "baglanti"
+      ],
+      "sources": [
+        "baglanti"
+      ],
+      "stem": "A ve B farklı alt ağlarda. NAT yok. İlk Ethernet çerçevesinin hedef MAC ve IP paketinin hedef IP adresi sırasıyla kime ait?",
+      "options": [
+        "B ve B",
+        "A ve geçit",
+        "Geçit ve B",
+        "Geçit ve geçit"
+      ],
+      "answer": 2,
+      "why": "Çerçeve ilk atlamaya, paket son alıcıya gider."
+    },
+    {
+      "id": "alistirma-4",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "baglanti"
+      ],
+      "sources": [
+        "baglanti"
+      ],
+      "stem": "Tek VLAN içinde dört etkin portlu anahtara 2’den bilinmeyen tekil hedefli çerçeve geldi. Kaç çıkışa kopyalanır?",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "4"
+      ],
+      "answer": 1,
+      "why": "Giriş portu dışındaki üç porta yayılır."
+    },
+    {
+      "id": "alistirma-5",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "cidr"
+      ],
+      "sources": [
+        "cidr"
+      ],
+      "stem": "172.16.5.174/27 için ağ adresinin son okteti kaçtır?",
+      "options": [
+        "160",
+        "128",
+        "168",
+        "192"
+      ],
+      "answer": 0,
+      "why": "32 adreslik blokta 160–191 aralığı seçilir."
+    },
+    {
+      "id": "alistirma-6",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "cidr"
+      ],
+      "sources": [
+        "cidr"
+      ],
+      "stem": "10.2.3.4 adresi için 10.0.0.0/8, 10.2.0.0/16 ve 10.2.3.128/25 kayıtlarından hangisi seçilir?",
+      "options": [
+        "/8",
+        "/25",
+        "Hiçbiri",
+        "/16"
+      ],
+      "answer": 3,
+      "why": "Son oktet 128’den küçük olduğundan /25 elenir. Kalan en uzun önek /16 olur."
+    },
+    {
+      "id": "alistirma-7",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "guvenilir-iletim"
+      ],
+      "sources": [
+        "guvenilir-iletim"
+      ],
+      "stem": "GBN’de 4–8 gönderildi. 4 ve 5 onaylı, 6 kayıp. Başka veri yok. Süre dolunca kaç paket tekrar gider?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 2,
+      "why": "Onaysız 6, 7 ve 8 birlikte gönderilir."
+    },
+    {
+      "id": "alistirma-8",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "guvenilir-iletim"
+      ],
+      "sources": [
+        "guvenilir-iletim"
+      ],
+      "stem": "SR alıcısı 7’yi beklerken pencere içindeki 8’i aldı. Ne yapar?",
+      "options": [
+        "8’i atar",
+        "8’i saklar ve ACK 8 yollar",
+        "7’yi onaylar",
+        "8’i hemen sıralı akışa verir"
+      ],
+      "answer": 1,
+      "why": "Seçici onay, uygulamaya sırayla teslimden bağımsızdır."
+    },
+    {
+      "id": "alistirma-9",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "tcp"
+      ],
+      "sources": [
+        "tcp"
+      ],
+      "stem": "Reno’da uçuşta 16 MSS var. Üç yinelenen ACK ile hızlı toparlanmaya girişte cwnd kaç MSS olur?",
+      "options": [
+        "11",
+        "1",
+        "8",
+        "16"
+      ],
+      "answer": 0,
+      "why": "Eşik 8 olur. Girişte üç MSS eklenir."
+    },
+    {
+      "id": "alistirma-10",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "tcp"
+      ],
+      "sources": [
+        "tcp"
+      ],
+      "stem": "EstimatedRTT 80 ms ve DevRTT 7 ms ise slayttaki zaman aşımı kaç ms?",
+      "options": [
+        "87",
+        "94",
+        "320",
+        "108"
+      ],
+      "answer": 3,
+      "why": "80 + 4 × 7 = 108 ms."
+    },
+    {
+      "id": "alistirma-11",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "rota"
+      ],
+      "sources": [
+        "rota"
+      ],
+      "stem": "Dijkstra’da D(X)=9 ve D(Y)=4. Y işlenirken YX maliyeti 3 ise X’in yeni kaydı nedir?",
+      "options": [
+        "3, Y",
+        "9, X",
+        "7, Y",
+        "7, X"
+      ],
+      "answer": 2,
+      "why": "4 + 3 mevcut 9 değerinden küçük olduğu için öncül de Y olur."
+    },
+    {
+      "id": "alistirma-12",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "rota"
+      ],
+      "sources": [
+        "rota"
+      ],
+      "stem": "BGP yolunda kendi AS numarasını gören yönlendirici olağan döngü kontrolünde ne yapar?",
+      "options": [
+        "Yolu kısaltır",
+        "Yolu reddeder",
+        "Yerel tercihi yükseltir",
+        "Öneki ikiye böler"
+      ],
+      "answer": 1,
+      "why": "AS-PATH içindeki kendi numarası yolun aynı sisteme döndüğünü gösterir."
+    },
+    {
+      "id": "alistirma-13",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "web"
+      ],
+      "sources": [
+        "web"
+      ],
+      "stem": "DNS 1 RTT sürüyor. Küçük HTML ve iki resim seri ve kalıcı olmayan HTTP ile kaç RTT sürer? TLS yok.",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "9"
+      ],
+      "answer": 0,
+      "why": "DNS bir tur, üç ayrı bağlantı ikişer tur tutar."
+    },
+    {
+      "id": "alistirma-14",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "kablosuz"
+      ],
+      "sources": [
+        "kablosuz"
+      ],
+      "stem": "Paketler 0, 20 ve 40 ms’de üretilip 35, 70 ve 85 ms’de geliyor. Tam zamanında gelen kabul edilirse en küçük sabit oynatma gecikmesi nedir?",
+      "options": [
+        "35 ms",
+        "45 ms",
+        "85 ms",
+        "50 ms"
+      ],
+      "answer": 3,
+      "why": "Varıştan üretimi çıkarınca 35, 50 ve 45 bulunur. En büyük değer üçünü de kapsar."
+    },
+    {
+      "id": "alistirma-15",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "ref": "Alıştırma · CSE 320 slaytları",
+      "topics": [
+        "guvenlik"
+      ],
+      "sources": [
+        "guvenlik"
+      ],
+      "stem": "Geçerli bir imza taşıyan açık duyuru için hangi sonuç kendiliğinden çıkmaz?",
+      "options": [
+        "İmzanın ilgili açık anahtarla doğrulandığı",
+        "İmzalı metnin bütünlüğünün denetlendiği",
+        "İçeriği yalnız alıcının okuyabileceği",
+        "İmzanın belirli bir metne bağlı olduğu"
+      ],
+      "answer": 2,
+      "why": "İmza gizlilik sağlamaz. Herkese açık bir metin de imzalanabilir."
+    }
+  ]
+}

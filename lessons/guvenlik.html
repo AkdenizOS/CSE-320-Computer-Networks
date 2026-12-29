@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span>
+  <h1>Bir mesaj için hangi güvence gerekir?</h1>
+  <p class="lead">Bir duyuru herkese açık olabilir. Buna rağmen duyuruyu kimin yazdığını ve metnin değişip değişmediğini nasıl ayırt edersin?</p>
+  <p class="src"><a href="../resources/slides/Chapter_8_V6.0.pdf">Chapter 8 V6.0 ↗</a></p>
+</header>
+<article class="lesson">
+  <section class="lsec" id="guvenlik-1" data-min="3">
+    <h2>Gizliliği tanımla</h2>
+    <p>Sınav tarihi herkese açık, öğrenciye verilen not kişisel olsun.</p>
+    <div class="box box--intuition"><strong>Sezgi</strong><p>Gizlilik (confidentiality) hangi tarafların içeriği okuyabileceğiyle ilgilidir. Duyuruda tarih değişikliğini fark etmek ise ayrı bir hedeftir.</p></div>
+  </section>
+  <section class="lsec" id="guvenlik-2" data-min="3">
+    <h2>Bütünlüğü kontrol et</h2>
+    <p>Bir dosyanın özeti (hash) $h=H(m)$ olsun.</p>
+    <div class="box box--rule"><strong>Kural</strong><p>Alıcı indirdiği dosyanın özetini güvenilir bir kanaldan aldığı h ile karşılaştırır. Değerler farklıysa dosya beklenen içerikle aynı olamaz. Tek başına özet, gönderenin kimliğini doğrulamaz.</p></div>
+    <div class="quiz" id="guvenlik-test-1">
+      <p class="quiz__q">Herkese açık bir belgenin değiştiğini fark etmek hangi hedeftir?</p>
+      <button class="quiz__opt" data-correct>Bütünlük<span class="why">Amaç içeriğin aynı kaldığını sınamaktır.</span></button>
+      <button class="quiz__opt">Gizlilik<span class="why">Belgeyi herkes okuyabilir.</span></button>
+    </div>
+  </section>
+  <section class="lsec" id="guvenlik-3" data-min="3">
+    <h2>İmzayı doğrula</h2>
+    <p>Bölüm bir duyuruyu kendi özel anahtarıyla imzalar.</p>
+    <div class="box box--example"><strong>Örnek</strong><p>Öğrenci, bölüme ait olduğunu doğruladığı açık anahtarla imzayı denetler. Sayısal imza (digital signature) mesajın bütünlüğü ve kaynağı için kanıt sağlar. Duyuru hâlâ herkes tarafından okunabilir.</p></div>
+  </section>
+  <section class="lsec" id="guvenlik-4" data-min="3">
+    <h2>Mesaj güncel mi?</h2>
+    <p>Geçen dönemin geçerli imzalı duyurusu bu dönem için yanlış olabilir.</p>
+    <div class="box box--trap"><strong>Dikkat</strong><p>Bir oturumda güncellik (freshness) gerekiyorsa doğrulayıcı tek kullanımlık rastgele bir değer (nonce) gönderir. Yanıtın imzası bu değeri de kapsar. Doğrulayıcı beklediği değerle eşleşmeyi denetler.</p></div>
+    <div class="quiz" id="guvenlik-test-2">
+      <p class="quiz__q">İmza doğrulamasında hangi anahtar kullanılır?</p>
+      <button class="quiz__opt">Alıcının özel anahtarı<span class="why">Bu anahtar imzalayanı tanımlamaz.</span></button>
+      <button class="quiz__opt" data-correct>İmzalayanın doğrulanmış açık anahtarı<span class="why">İmza bu anahtarla denetlenir.</span></button>
+    </div>
+    <div data-exam-ref="final-2019-q7"></div>
+  </section>
+</article>

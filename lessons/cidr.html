@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <h1>IPv4 bloklarını böl ve rotayı seç</h1>
+  <p class="lead">Bir /24 bloğuna 100, 50 ve 20 cihazlık üç ağ sığar mı? Artan adresleri tek bir blok olarak bırakmayı dene.</p>
+  <p class="src"><a href="../resources/slides/Chapter_4_V6.11_part1.pdf">Chapter 4 V6.11 part1 ↗</a></p>
+</header>
+<article class="lesson">
+  <section class="lsec" id="cidr-1" data-min="3">
+    <h2>İhtiyacı bite çevir</h2>
+    <p>Geleneksel bir IPv4 alt ağında ağ ve yayın adresleri ayrılır.</p>
+    <div class="box box--intuition"><strong>Sezgi</strong><p>$2^h-2\geq100$ için en küçük $h=7$. Önek uzunluğu $32-7=25$. 50 cihaz için /26, 20 cihaz için /27 gerekir.</p></div>
+  </section>
+  <section class="lsec" id="cidr-2" data-min="3">
+    <h2>Büyükten küçüğe yerleştir</h2>
+    <p>192.168.8.0/24 içinde son okteti izle.</p>
+    <div class="box box--rule"><strong>Kural</strong><p>/25 bloğu 0–127, /26 bloğu 128–191, /27 bloğu 192–223 aralığını kaplar. 224–255 aralığı tam bir /27 olarak boşta kalır. Bu değişken uzunluklu maskelemedir (VLSM).</p></div>
+    <div class="quiz" id="cidr-test-1">
+      <p class="quiz__q">Geleneksel /27 kaç kullanılabilir cihaz adresi verir?</p>
+      <button class="quiz__opt" data-correct>30<span class="why">Beş bitin 32 değerinden ikisi ayrılır.</span></button>
+      <button class="quiz__opt">32<span class="why">Ağ ve yayın adresleri de sayıldı.</span></button>
+    </div>
+  </section>
+  <section class="lsec" id="cidr-3" data-min="3">
+    <h2>Sınırları denetle</h2>
+    <p>/26 maskesi 255.255.255.192’dir.</p>
+    <div class="box box--example"><strong>Örnek</strong><p>Blok adımı $256-192=64$. Bu yüzden .150/26 bir cihaz adresidir. Bit düzeyinde AND işlemi .128 ağ adresini verir. .191 yayın adresidir.</p></div>
+  </section>
+  <section class="lsec" id="cidr-4" data-min="3">
+    <h2>Çakışan rotalar</h2>
+    <p>Tabloda /24 → R1 ve 192.168.8.128/26 → R2 olsun.</p>
+    <div class="box box--trap"><strong>Dikkat</strong><p>.150 için iki kayıt da uyar. En uzun önek eşleşmesi (longest prefix match) R2’yi seçer. .200 için dar kayıt elenir. Varsayılan /0 ancak daha özel kayıt yoksa kazanır.</p></div>
+    <div class="quiz" id="cidr-test-2">
+      <p class="quiz__q">10.0.0.63/26 hangi adres türüdür?</p>
+      <button class="quiz__opt">Ağ<span class="why">Ağ adresinin cihaz bitleri sıfırdır.</span></button>
+      <button class="quiz__opt" data-correct>Yayın<span class="why">İlk blok 0–63 aralığıdır.</span></button>
+    </div>
+    <div data-exam-ref="odev-2020-q2"></div>
+  </section>
+</article>

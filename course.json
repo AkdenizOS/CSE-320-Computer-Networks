@@ -1,0 +1,384 @@
+{
+  "version": 2,
+  "code": "CSE 320",
+  "slug": "cse-320",
+  "repo": "CSE-320-Computer-Networks",
+  "title": "Computer Networks",
+  "program": "cse",
+  "year": 3,
+  "lead": "Paket gecikmesini hesapla, yönlendirme tablosu kur ve TCP’nin kayıp karşısındaki davranışını adım adım izle.",
+  "start": {
+    "title": "İlk dersten başla",
+    "page": "?konu=gecikme"
+  },
+  "questions": "exams/questions.json",
+  "parts": [
+    {
+      "title": "Vize",
+      "exam": "vize",
+      "items": [
+        {
+          "kind": "lesson",
+          "title": "Bir paket ne kadar sürede varır?",
+          "slug": "gecikme",
+          "file": "lessons/gecikme.html",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "title": "Ethernet, ARP ve anahtarın hafızası",
+          "slug": "baglanti",
+          "file": "lessons/baglanti.html",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "title": "IPv4 bloklarını böl ve rotayı seç",
+          "slug": "cidr",
+          "file": "lessons/cidr.html",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "title": "Go-Back-N ve Selective Repeat",
+          "slug": "guvenilir-iletim",
+          "file": "lessons/guvenilir-iletim.html",
+          "min": 12
+        }
+      ]
+    },
+    {
+      "title": "Final",
+      "exam": "final",
+      "items": [
+        {
+          "kind": "lesson",
+          "title": "TCP penceresi ve kayıp işaretleri",
+          "slug": "tcp",
+          "file": "lessons/tcp.html",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "title": "Dijkstra’dan BGP’ye rota seçimi",
+          "slug": "rota",
+          "file": "lessons/rota.html",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "title": "DNS ve HTTP için RTT bütçesi",
+          "slug": "web",
+          "file": "lessons/web.html",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "title": "Kablosuz erişim ve sesin son teslim anı",
+          "slug": "kablosuz",
+          "file": "lessons/kablosuz.html",
+          "min": 12
+        },
+        {
+          "kind": "lesson",
+          "title": "Bir mesaj için hangi güvence gerekir?",
+          "slug": "guvenlik",
+          "file": "lessons/guvenlik.html",
+          "min": 12
+        }
+      ]
+    },
+    {
+      "title": "Tekrar",
+      "items": [
+        {
+          "kind": "questions",
+          "title": "Soru bankası ve sınav arşivi"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_1_V6.1",
+      "file": "resources/slides/Chapter_1_V6.1.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_2_V6.3",
+      "file": "resources/slides/Chapter_2_V6.3.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_3_V6.01",
+      "file": "resources/slides/Chapter_3_V6.01.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_4_V6.11_part1",
+      "file": "resources/slides/Chapter_4_V6.11_part1.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_4_V6.11_part2_1",
+      "file": "resources/slides/Chapter_4_V6.11_part2_1.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_4_V6.11_part2_2",
+      "file": "resources/slides/Chapter_4_V6.11_part2_2.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_4_V6.11_part3",
+      "file": "resources/slides/Chapter_4_V6.11_part3.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_5_V6.01_part1",
+      "file": "resources/slides/Chapter_5_V6.01_part1.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_5_V6.01_part2",
+      "file": "resources/slides/Chapter_5_V6.01_part2.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_6_V6.0",
+      "file": "resources/slides/Chapter_6_V6.0.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_7_V6.0",
+      "file": "resources/slides/Chapter_7_V6.0.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "Chapter_8_V6.0",
+      "file": "resources/slides/Chapter_8_V6.0.pdf"
+    },
+    {
+      "group": "Slaytlar",
+      "title": "syllabus",
+      "file": "resources/slides/syllabus.pdf"
+    },
+    {
+      "group": "Kitaplar",
+      "title": "Computer-Networks---A-Tanenbaum---5th-edition",
+      "file": "resources/books/Computer-Networks---A-Tanenbaum---5th-edition.pdf"
+    },
+    {
+      "group": "Kitaplar",
+      "title": "Kurose, James F._Ross, Keith W - Computer networking_ a top-down approach-Pearson (2017)",
+      "file": "resources/books/Kurose, James F._Ross, Keith W - Computer networking_ a top-down approach-Pearson (2017).pdf"
+    },
+    {
+      "group": "Notlar",
+      "title": "application-layer · dns",
+      "file": "resources/notes/application-layer/dns.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "application-layer · email",
+      "file": "resources/notes/application-layer/email.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "application-layer · intro",
+      "file": "resources/notes/application-layer/intro.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "application-layer · socket-programming",
+      "file": "resources/notes/application-layer/socket-programming.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "application-layer · streaming-and-cdn",
+      "file": "resources/notes/application-layer/streaming-and-cdn.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "application-layer · web-and-http",
+      "file": "resources/notes/application-layer/web-and-http.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "notes · fillintheblank",
+      "file": "resources/notes/fillintheblank.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "link-layer · mac-summary",
+      "file": "resources/notes/link-layer/mac-summary.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "link-layer · notes1",
+      "file": "resources/notes/link-layer/notes1.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "link-layer · notes2",
+      "file": "resources/notes/link-layer/notes2.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "link-layer · notes3",
+      "file": "resources/notes/link-layer/notes3.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "link-layer · notes4",
+      "file": "resources/notes/link-layer/notes4.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "link-layer · notes5",
+      "file": "resources/notes/link-layer/notes5.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "link-layer · summary",
+      "file": "resources/notes/link-layer/summary.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "network-layer · notes1",
+      "file": "resources/notes/network-layer/notes1.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "network-layer · notes2",
+      "file": "resources/notes/network-layer/notes2.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "network-layer · notes3",
+      "file": "resources/notes/network-layer/notes3.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "network-layer · notes4",
+      "file": "resources/notes/network-layer/notes4.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week1 · notes1",
+      "file": "resources/notes/week1/notes1.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week1 · notes2",
+      "file": "resources/notes/week1/notes2.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week1 · notes3",
+      "file": "resources/notes/week1/notes3.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week1 · notes4",
+      "file": "resources/notes/week1/notes4.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week1 · notes5",
+      "file": "resources/notes/week1/notes5.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week1 · notes6",
+      "file": "resources/notes/week1/notes6.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week2 · notes1",
+      "file": "resources/notes/week2/notes1.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week2 · notes2",
+      "file": "resources/notes/week2/notes2.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week2 · notes3",
+      "file": "resources/notes/week2/notes3.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week2 · notes4",
+      "file": "resources/notes/week2/notes4.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week2 · notes5",
+      "file": "resources/notes/week2/notes5.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week2 · notes6",
+      "file": "resources/notes/week2/notes6.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week3 · notes1",
+      "file": "resources/notes/week3/notes1.md"
+    },
+    {
+      "group": "Notlar",
+      "title": "week3 · notes2",
+      "file": "resources/notes/week3/notes2.md"
+    }
+  ],
+  "assignments": [
+    {
+      "title": "26B CSE 320 - Computer Networks - Lab 1",
+      "file": "assignments/labs/Lab 1/26B CSE 320 - Computer Networks - Lab 1.pdf"
+    },
+    {
+      "title": "CSE 320 - Computer Networks - Lab 2 A",
+      "file": "assignments/labs/Lab 2/CSE 320 - Computer Networks - Lab 2 A.pdf"
+    },
+    {
+      "title": "CSE 320 - Computer Networks - Lab 2 B",
+      "file": "assignments/labs/Lab 2/CSE 320 - Computer Networks - Lab 2 B.pdf"
+    },
+    {
+      "title": "CSE 320 - Computer Networks - Lab 2 C",
+      "file": "assignments/labs/Lab 2/CSE 320 - Computer Networks - Lab 2 C.pdf"
+    },
+    {
+      "title": "26G CSE 320 - Computer Networks - Lab 3 A Sessions",
+      "file": "assignments/labs/Lab 3/26G CSE 320 - Computer Networks - Lab 3 A Sessions.pdf"
+    },
+    {
+      "title": "26G CSE 320 - Computer Networks - Lab 3 B Sessions",
+      "file": "assignments/labs/Lab 3/26G CSE 320 - Computer Networks - Lab 3 B Sessions.pdf"
+    },
+    {
+      "title": "CSE 320 - Computer Networks - Lab 4_A",
+      "file": "assignments/labs/Lab 4/Section A/CSE 320 - Computer Networks - Lab 4_A.pdf"
+    },
+    {
+      "title": "CSE 320 - Computer Networks - Lab 4 B",
+      "file": "assignments/labs/Lab 4/Section B/CSE 320 - Computer Networks - Lab 4 B.pdf"
+    },
+    {
+      "title": "CSE 320 - Computer Networks - Lab 4_C",
+      "file": "assignments/labs/Lab 4/Section C/CSE 320 - Computer Networks - Lab 4_C.pdf"
+    },
+    {
+      "title": "CSE320_Congestion_Control_Assignment",
+      "file": "assignments/labs/Lab 5 (Homework)/CSE320_Congestion_Control_Assignment.pdf"
+    },
+    {
+      "title": "TCP Tahoe, Reno ve NewReno simülasyonu",
+      "file": "assignments/TCP-Congestion-Control/README.md"
+    }
+  ]
+}

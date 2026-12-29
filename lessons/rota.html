@@ -1,0 +1,67 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span>
+  <h1>Dijkstra’dan BGP’ye rota seçimi</h1>
+  <p class="lead">A’dan D’ye giderken ilk görülen yolun maliyeti 6. Bir sonraki turda 4’e düşebilir mi?</p>
+  <p class="src"><a href="../resources/slides/Chapter_4_V6.11_part2_1.pdf">Chapter 4 V6.11 part2 1 ↗</a> · <a href="../resources/slides/Chapter_4_V6.11_part2_2.pdf">Chapter 4 V6.11 part2 2 ↗</a> · <a href="../resources/slides/Chapter_4_V6.11_part3.pdf">Chapter 4 V6.11 part3 ↗</a></p>
+</header>
+<article class="lesson">
+  <section class="lsec" id="rota-1" data-min="3">
+    <h2>Ağı graf olarak oku</h2>
+    <p>Bağlantı durumu (link state) yaklaşımında düğümler ortak bir harita üzerinden hesap yapar.</p>
+    <div class="box box--intuition"><strong>Sezgi</strong><p>Çift yönlü kenarlar AB=4, AC=1, CB=2, BD=1, CD=5 olsun. A’dan başla. Başlangıçta yalnız A’nın uzaklığı sıfırdır.</p></div>
+  </section>
+  <section class="lsec" id="rota-2" data-min="3">
+    <h2>En ucuz adayı kesinleştir</h2>
+    <p>A işlenince B için 4, C için 1 yazılır.</p>
+    <div class="box box--rule"><strong>Kural</strong><p>C seçilince B’ye C üzerinden gitmek $1+2=3$ tutar. Gevşetme (relaxation) kuralı $D(v)\gets\min(D(v),D(u)+w(u,v))$ değer küçülünce öncülü de değiştirir.</p></div>
+    <div class="quiz" id="rota-test-1">
+      <p class="quiz__q">A–B 7, A–C 2, C–B 3 ise C işlenince B’nin öncülü kimdir?</p>
+      <button class="quiz__opt">A<span class="why">Doğrudan kenar daha pahalıdır.</span></button>
+      <button class="quiz__opt" data-correct>C<span class="why">5 maliyetli yol 7’yi iyileştirir.</span></button>
+    </div>
+  </section>
+  <section class="lsec" id="rota-3" data-min="3">
+    <h2>Öncülleri geriye oku</h2>
+    <p>C üzerinden D için 6 bulunur.</p>
+    <div class="box box--example"><strong>Örnek</strong><p>B işlenince D maliyeti 4’e düşer. Hedeften geriye D, B, C, A oku. A’nın iletim tablosuna D için ilk atlama C yazılır. Negatif olmayan maliyetler en küçük geçici uzaklığı güvenle kesinleştirmeyi sağlar.</p></div>
+    <div id="dijkstra"></div>
+  </section>
+  <section class="lsec" id="rota-4" data-min="3">
+    <h2>İdari sınırı geç</h2>
+    <p>Mesafe vektöründe (distance vector) düğüm, komşuların duyurduğu uzaklıklara kendi bağlantı maliyetini ekler.</p>
+    <div class="box box--trap"><strong>Dikkat</strong><p>BGP ise otonom sistemler arasında politika da uygular. Daha yüksek LOCAL_PREF alan üç AS’lik yol, düşük tercihli iki AS’lik yolun önüne geçebilir. AS-PATH tek başına yeterli olmaz.</p></div>
+    <div class="quiz" id="rota-test-2">
+      <p class="quiz__q">BGP’de diğer koşullar aynıyken önce hangi ölçüt değerlendirilir?</p>
+      <button class="quiz__opt" data-correct>LOCAL_PREF<span class="why">Yerel tercih yol uzunluğundan önce gelir.</span></button>
+      <button class="quiz__opt">AS-PATH uzunluğu<span class="why">Daha kısa yol yerel tercihi geçersiz kılmaz.</span></button>
+    </div>
+    <div data-exam-ref="odev-2020-q5"></div>
+  </section>
+</article>
+<script>
+(() => {
+const edges = [["A","B",4],["A","C",1],["C","B",2],["B","D",1],["C","D",5]];
+const distance = {A:0, B:Infinity, C:Infinity, D:Infinity};
+const pending = new Set(Object.keys(distance)), parent = {}, frames = [];
+while (pending.size) {
+  const u = [...pending].sort((a,b) => distance[a] - distance[b])[0];
+  pending.delete(u);
+  const updates = [];
+  for (const [a,b,w] of edges) {
+    const v = a === u ? b : b === u ? a : null;
+    if (!pending.has(v) || distance[v] <= distance[u] + w) continue;
+    distance[v] = distance[u] + w;
+    parent[v] = u;
+    updates.push(v + " = " + distance[u] + " + " + w);
+  }
+  frames.push({distance:{...distance}, parent:{...parent}, caption:u + " kesinleşti. " + (updates.join(", ") || "İyileşme yok.")});
+}
+Lab.stepper(document.getElementById("dijkstra"), {
+  title: "A kaynaklı en kısa yollar", frames,
+  render(f, i, stage) {
+    stage.innerHTML = '<table style="border-bottom:2px solid var(--accent)"><thead><tr><th>Düğüm</th><th>Maliyet</th><th>Öncül</th></tr></thead><tbody>' +
+      Object.entries(f.distance).map(([v,d]) => "<tr><td>" + v + "</td><td>" + (isFinite(d) ? d : "∞") + "</td><td>" + (f.parent[v] || "–") + "</td></tr>").join("") + "</tbody></table>";
+  }
+});
+})();
+</script>

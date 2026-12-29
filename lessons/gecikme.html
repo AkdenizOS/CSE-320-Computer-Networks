@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <h1>Bir paket ne kadar sürede varır?</h1>
+  <p class="lead">Bir bağlantıyı iki kat hızlandırdığında gecikmenin hangi kısmı değişir? İlk bit ile son biti ayrı izle.</p>
+  <p class="src"><a href="../resources/slides/Chapter_1_V6.1.pdf">Chapter 1 V6.1 ↗</a></p>
+</header>
+<article class="lesson">
+  <section class="lsec" id="gecikme-1" data-min="3">
+    <h2>İlk bitin yolculuğu</h2>
+    <p>600 km fiberde sinyal saniyede 200.000 km ilerlesin.</p>
+    <div class="box box--intuition"><strong>Sezgi</strong><p>İlk bit yola çıktığı anda kronometreyi başlat. Karşı uç onu $600/200000=0{,}003$ saniye sonra görür. Bu yayılma gecikmesi (propagation delay), dosyanın boyundan bağımsızdır.</p></div>
+  </section>
+  <section class="lsec" id="gecikme-2" data-min="3">
+    <h2>Son bitin çıkışı</h2>
+    <p>İletim gecikmesi (transmission delay) $L/R$ kadardır.</p>
+    <div class="box box--rule"><strong>Kural</strong><p>1500 baytı önce 12.000 bite çevir. 10 Mbps hatta son bit 1,2 ms sonra hatta çıkar. İlk bit hâlâ yoldayken bütün paket hatta sığabilir.</p></div>
+    <div class="quiz" id="gecikme-test-1">
+      <p class="quiz__q">Aynı hatta paket boyu iki katına çıkarsa hangi süre sabit kalır?</p>
+      <button class="quiz__opt" data-correct>Yayılma<span class="why">Mesafe ve ortam aynı kaldı.</span></button>
+      <button class="quiz__opt">İletim<span class="why">Hatta iki kat bit yazılır.</span></button>
+    </div>
+  </section>
+  <section class="lsec" id="gecikme-3" data-min="3">
+    <h2>İki bağlantı, tek yön</h2>
+    <p>Sakla ve ilet (store and forward) kullanan yönlendirici tüm paketi bekler.</p>
+    <div class="box box--example"><strong>Örnek</strong><p>İlk hattın sonunda saat 4,2 ms gösterir. İkinci hat 5 Mbps ve yine 600 km ise 2,4 ms iletim ve 3 ms yayılma ekle. Sonuç 9,6 ms. İşleme ve kuyruk sürelerini sıfır aldık.</p></div>
+  </section>
+  <section class="lsec" id="gecikme-4" data-min="3">
+    <h2>Arka arkaya paketler</h2>
+    <p>İkinci paket ilkini ilk hatta hemen izlerse yönlendiriciye 5,4 ms’de ulaşır.</p>
+    <div class="box box--trap"><strong>Dikkat</strong><p>Çıkış 6,6 ms’ye kadar doludur. Kuyrukta geçen 1,2 ms, yük arttıkça neden gecikmenin büyüdüğünü gösterir. Uzun akışın hızını darboğaz (bottleneck) sınırlar.</p></div>
+    <div class="quiz" id="gecikme-test-2">
+      <p class="quiz__q">İki eşit 4 Mbps hat seri bağlı. Uzun akışın ideal üst sınırı nedir?</p>
+      <button class="quiz__opt">8 Mbps<span class="why">Kapasiteleri toplamak paralel yollar varsayar.</span></button>
+      <button class="quiz__opt" data-correct>4 Mbps<span class="why">Her bit iki hattı da geçer.</span></button>
+    </div>
+    <div data-exam-ref="vize-2021-q3"></div>
+  </section>
+</article>

@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span>
+  <h1>Kablosuz erişim ve sesin son teslim anı</h1>
+  <p class="lead">İki istasyon birbirini duymadan aynı alıcıya ulaşabiliyor. Ses paketlerinin bir kısmı neden geç geliyor?</p>
+  <p class="src"><a href="../resources/slides/Chapter_6_V6.0.pdf">Chapter 6 V6.0 ↗</a> · <a href="../resources/slides/Chapter_7_V6.0.pdf">Chapter 7 V6.0 ↗</a></p>
+</header>
+<article class="lesson">
+  <section class="lsec" id="kablosuz-1" data-min="3">
+    <h2>Gizli terminal</h2>
+    <p>A ve C birbirinin menzili dışında, B ikisini de duyuyor.</p>
+    <div class="box box--intuition"><strong>Sezgi</strong><p>A iletirken C ortamı boş sanıp B’ye gönderirse çerçeveler B’de çakışabilir. Bu gizli terminal (hidden terminal) sorunudur. Yalnızca göndericinin çevresini dinlemesi yeterli olmaz.</p></div>
+  </section>
+  <section class="lsec" id="kablosuz-2" data-min="3">
+    <h2>Kısa rezervasyon</h2>
+    <p>A kısa bir RTS ile süre ister.</p>
+    <div class="box box--rule"><strong>Kural</strong><p>B’nin CTS yanıtını duyan C, A’yı duymasa bile belirtilen süre boyunca bekler. RTS çerçeveleri de çakışabilir. Kısa veri için bu ek alışverişin maliyeti kazancı aşabilir.</p></div>
+    <div class="quiz" id="kablosuz-test-1">
+      <p class="quiz__q">C, A’yı duymuyor ama B’nin CTS yanıtını duyuyor. Ne yapar?</p>
+      <button class="quiz__opt">Hemen gönderir<span class="why">B’de çakışma riski var.</span></button>
+      <button class="quiz__opt" data-correct>Belirtilen süreyi bekler<span class="why">Alıcı rezervasyonu bildirmiştir.</span></button>
+    </div>
+  </section>
+  <section class="lsec" id="kablosuz-3" data-min="3">
+    <h2>Gereksiz bekleme</h2>
+    <p>A–B–C–D diziliminde B, A’ya gönderirken C bunu duyar.</p>
+    <div class="box box--example"><strong>Örnek</strong><p>C’nin D’ye göndermesi A’yı, B’nin iletimi de D’yi etkilemeyecekse C gereksiz yere susar. Bu açık terminal (exposed terminal) durumudur. Kararı verirken iki alıcının nerede olduğunu çiz.</p></div>
+  </section>
+  <section class="lsec" id="kablosuz-4" data-min="3">
+    <h2>Oynatma tamponu</h2>
+    <p>Değişken bekleme gecikme dalgalanması (jitter) yaratır.</p>
+    <div class="box box--trap"><strong>Dikkat</strong><p>Ses paketleri 0, 20, 40 ms’de üretilip 30, 75, 80 ms’de gelsin. Sabit oynatma gecikmesi $d=50$ ms ise son teslim anları 50, 70, 90 olur. İkinci paket 5 ms geç kalır. $d=60$ üçünü de kurtarır ama konuşma gecikmesini artırır.</p></div>
+    <div class="quiz" id="kablosuz-test-2">
+      <p class="quiz__q">20 ms’de üretilen ses 65 ms’de geliyor. Oynatma gecikmesi 40 ms ise durum ne?</p>
+      <button class="quiz__opt" data-correct>5 ms geç<span class="why">Son teslim anı 60 ms.</span></button>
+      <button class="quiz__opt">5 ms erken<span class="why">Varış zamanı son teslimden büyük.</span></button>
+    </div>
+    <div data-exam-ref="odev-2020-q10"></div>
+  </section>
+</article>

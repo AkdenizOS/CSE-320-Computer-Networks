@@ -1,0 +1,63 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <h1>Go-Back-N ve Selective Repeat</h1>
+  <p class="lead">0, 1, 2, 3 paketleri yolda. 1 kaybolursa 2 ve 3 için harcanan iletim süresi kurtarılabilir mi?</p>
+  <p class="src"><a href="../resources/slides/Chapter_3_V6.01.pdf">Chapter 3 V6.01 ↗</a></p>
+</header>
+<article class="lesson">
+  <section class="lsec" id="guvenilir-iletim-1" data-min="3">
+    <h2>Bekleme maliyeti</h2>
+    <p>Dur ve bekle (stop-and-wait) ile bir paketin iletimi 1 ms ve gidiş dönüş süresi (RTT) 9 ms ise küçük ACK varsayımıyla verici zamanın $1/(1+9)$ kadarında çalışır.</p>
+    <div class="box box--intuition"><strong>Sezgi</strong><p>Dört paketlik pencere bu oranı ideal koşullarda %40’a çıkarır.</p></div>
+  </section>
+  <section class="lsec" id="guvenilir-iletim-2" data-min="3">
+    <h2>ACK hangi paketi anlatıyor?</h2>
+    <p>Go-Back-N modelinde ACK k, k dahil tüm sıralı paketleri onaylasın.</p>
+    <div class="box box--rule"><strong>Kural</strong><p>0 gelince ACK 0 döner. 1 eksikken gelen 2 ve 3 atılır, ikisi de ACK 0 üretir. Gönderici tabanı 1’de kalır. Bu numaralandırma TCP’nin beklenen bayt kuralından farklıdır.</p></div>
+    <div class="quiz" id="guvenilir-iletim-test-1">
+      <p class="quiz__q">GBN’de ACK 5, 5 dahil her şeyi onaylıyorsa yeni taban nedir?</p>
+      <button class="quiz__opt">5<span class="why">5 de onay kapsamındadır.</span></button>
+      <button class="quiz__opt" data-correct>6<span class="why">İlk onaysız numara 6’dır.</span></button>
+    </div>
+  </section>
+  <section class="lsec" id="guvenilir-iletim-3" data-min="3">
+    <h2>Zamanlayıcıyı izle</h2>
+    <p>Yeni veri olmadığını düşün.</p>
+    <div class="box box--example"><strong>Örnek</strong><p>En eski onaysız paket 1 için süre dolunca Go-Back-N, 1’den 3’e kadar hepsini tekrar yollar. Aşağıdaki izde onayları anında işle. Hangi adımda pencere tabanı ilk kez 2 olur?</p></div>
+    <div id="gbn"></div>
+  </section>
+  <section class="lsec" id="guvenilir-iletim-4" data-min="3">
+    <h2>Seçici tekrar</h2>
+    <p>Selective Repeat alıcısı pencere içindeki 2 ve 3’ü saklayıp ayrı ayrı onaylar.</p>
+    <div class="box box--trap"><strong>Dikkat</strong><p>Yalnız 1’in süresi dolar. 1 ulaşınca üçü birlikte uygulamaya verilebilir. Bedeli tampon ve paket başına durum bilgisidir. $m$ bitlik sıra alanında eşit pencere boyları en çok $2^{m-1}$ olmalıdır.</p></div>
+    <div class="quiz" id="guvenilir-iletim-test-2">
+      <p class="quiz__q">SR’de 3 bit sıra numarasıyla güvenli en büyük eşit pencere kaçtır?</p>
+      <button class="quiz__opt" data-correct>4<span class="why">Sekiz numaranın yarısı kullanılır.</span></button>
+      <button class="quiz__opt">8<span class="why">Gecikmiş kopya yeni paketle karışabilir.</span></button>
+    </div>
+    <div data-exam-ref="odev-2020-q1"></div>
+  </section>
+</article>
+<script>
+(() => {
+const frames = [];
+let expected = 0;
+for (const packet of [0, 1, 2, 3]) {
+  const lost = packet === 1;
+  if (!lost && packet === expected) expected++;
+  frames.push({packet, base: expected, caption: lost ? "1 kayboldu. ACK gelmedi." :
+    (packet < expected ? "Sırayla teslim edildi." : "Sıra dışı paket atıldı.") + " ACK " + (expected - 1)});
+}
+for (let packet = expected; packet < 4; packet++) {
+  expected++;
+  frames.push({packet, base: expected, caption: (packet === 1 ? "Süre doldu. " : "") + "Tekrar iletim → ACK " + packet});
+}
+Lab.stepper(document.getElementById("gbn"), {
+  title: "Go-Back-N · N = 4", frames,
+  render(f, i, stage) {
+    stage.innerHTML = "Paket " + f.packet + " · Taban " + f.base + "<p>" +
+      [0,1,2,3].map(n => '<strong style="padding:.4em;border:1px solid var(--accent)">' + n + (n < f.base ? " ✓" : " …") + "</strong>").join(" ") + "</p>";
+  }
+});
+})();
+</script>

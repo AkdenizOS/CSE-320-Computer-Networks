@@ -1,0 +1,69 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span>
+  <h1>TCP penceresi ve kayıp işaretleri</h1>
+  <p class="lead">Yükleme başta hızlanıyor, ardından aynı ACK tekrar geliyor. Laboratuvardaki Tahoe ve Reno göndericilerinin kararlarını karşılaştır.</p>
+  <p class="src"><a href="../resources/slides/Chapter_3_V6.01.pdf">Chapter 3 V6.01 ↗</a></p>
+</header>
+<article class="lesson">
+  <section class="lsec" id="tcp-1" data-min="3">
+    <h2>İki ayrı sınır</h2>
+    <p>Alıcının ilan ettiği pencere (rwnd) tamponu, tıkanıklık penceresi (cwnd) ağdaki yükü sınırlar.</p>
+    <div class="box box--intuition"><strong>Sezgi</strong><p>Uçuşta 4 MSS, rwnd 6 ve cwnd 9 MSS ise yeni veri için $\min(6,9)-4=2$ MSS yer vardır. MSS burada bir segmentin azami veri miktarıdır.</p></div>
+  </section>
+  <section class="lsec" id="tcp-2" data-min="3">
+    <h2>Büyüme rejimleri</h2>
+    <p>Her segmentin ayrı onaylandığı ve pencerenin dolduğu modelde yavaş başlangıç (slow start) her ACK için bir MSS ekler.</p>
+    <div class="box box--rule"><strong>Kural</strong><p>Tur sonunda 1, 2, 4, 8 görürsün. Eşiğe ulaşınca tıkanıklıktan kaçınma (congestion avoidance) yaklaşık bir RTT’de bir MSS ekler.</p></div>
+    <div class="quiz" id="tcp-test-1">
+      <p class="quiz__q">rwnd 3, cwnd 8 MSS ve uçuşta 2 MSS varsa kaç MSS daha gönderilebilir?</p>
+      <button class="quiz__opt" data-correct>1<span class="why">Alıcının kalan alanı bir MSS.</span></button>
+      <button class="quiz__opt">6<span class="why">Bu yalnızca tıkanıklık sınırını kullanır.</span></button>
+    </div>
+  </section>
+  <section class="lsec" id="tcp-3" data-min="3">
+    <h2>Kayıp anını durdur</h2>
+    <p>Uçuşta 10 MSS varken üç yinelenen ACK gelirse hızlı yeniden iletim (fast retransmit) eksik segmenti yollar.</p>
+    <div class="box box--example"><strong>Örnek</strong><p>Eşik 5 olur. Tahoe 1’e döner. Reno hızlı toparlanmada 8’e çıkar, kaybı kapsayan tam ACK ile 5’e iner. Aşağıda aynı olayı iki gönderici için izle.</p></div>
+    <div id="pencere"></div>
+  </section>
+  <section class="lsec" id="tcp-4" data-min="3">
+    <h2>Zaman aşımı neden farklı?</h2>
+    <p>Zaman aşımında (timeout) iki gönderici de 1 MSS ile başlar.</p>
+    <div class="box box--trap"><strong>Dikkat</strong><p>Zamanlayıcı için slayttaki $EstimatedRTT+4\cdot DevRTT$ kuralını kullan. Ortalama 100 ms ve sapma 5 ms ise sınır 120 ms olur. Tek bir yinelenen ACK, paketlerin sırasının değişmesinden de kaynaklanabilir.</p></div>
+    <div class="quiz" id="tcp-test-2">
+      <p class="quiz__q">Tahoe üç yinelenen ACK alınca cwnd ne olur?</p>
+      <button class="quiz__opt">Eşik + 3 MSS<span class="why">Bu Reno’nun toparlanma adımıdır.</span></button>
+      <button class="quiz__opt" data-correct>1 MSS<span class="why">Tahoe yavaş başlangıca döner.</span></button>
+    </div>
+    <div data-exam-ref="final-2025-q6"></div>
+  </section>
+</article>
+<script>
+(() => {
+const frames = [];
+let tahoe = 1, reno = 1, threshold = 8;
+function grow(w) { return w < threshold ? Math.min(2*w, threshold) : w + 1; }
+function record(caption) { frames.push({tahoe, reno, threshold, caption}); }
+record("Başlangıç");
+for (let round = 1; round <= 5; round++) {
+  const phase = reno < threshold ? "Yavaş başlangıç" : "Tıkanıklıktan kaçınma";
+  tahoe = grow(tahoe);
+  reno = grow(reno);
+  record(round + ". RTT · " + phase);
+}
+threshold = Math.max(2, Math.floor(reno / 2));
+tahoe = 1;
+reno = threshold + 3;
+record("Üç yinelenen ACK · Tahoe yeniden başlar, Reno hızlı toparlanmaya girer.");
+reno = threshold;
+tahoe = grow(tahoe);
+record("Tam ACK · Reno eşiğe iner, Tahoe bir yeni ACK ile büyür.");
+Lab.stepper(document.getElementById("pencere"), {
+  title: "Tahoe ve Reno · cwnd (MSS)", frames,
+  render(f, i, stage) {
+    stage.innerHTML = "Eşik " + f.threshold + ["tahoe","reno"].map(k =>
+      '<p>' + k.toUpperCase() + ' · ' + f[k] + '</p><div style="height:.8em;background:var(--accent);width:' + f[k]*10 + '%"></div>').join("");
+  }
+});
+})();
+</script>

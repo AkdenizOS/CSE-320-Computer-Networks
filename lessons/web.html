@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span>
+  <h1>DNS ve HTTP için RTT bütçesi</h1>
+  <p class="lead">Bir HTML dosyası ve üç resim için kaç kez beklenir? Saymaya ilk bağlantıdan önce başla.</p>
+  <p class="src"><a href="../resources/slides/Chapter_2_V6.3.pdf">Chapter 2 V6.3 ↗</a></p>
+</header>
+<article class="lesson">
+  <section class="lsec" id="web-1" data-min="3">
+    <h2>Adı çöz</h2>
+    <p>Tarayıcı sunucu adresini bilmiyorsa önce DNS ile alan adını IP adresine çözer.</p>
+    <div class="box box--intuition"><strong>Sezgi</strong><p>Yerel çözümleyici önbellekte geçerli kayıt bulursa üst sunuculara gitmez. Örnekte tüm çözümleme 2 RTT sürsün. Tüm RTT sürelerini eşit kabul et.</p></div>
+  </section>
+  <section class="lsec" id="web-2" data-min="3">
+    <h2>İlk belgeyi al</h2>
+    <p>Şifresiz HTTP için örnekte TCP bağlantısının kurulması 1 RTT, istekten ilk yanıta kadar bekleme 1 RTT sürer.</p>
+    <div class="box box--rule"><strong>Kural</strong><p>Küçük dosyaların iletim süresini yok say. HTML geldiğinde toplam $2+1+1=4$ RTT geçmiştir. Resim adresleri ancak bu noktada bilinir.</p></div>
+    <div class="quiz" id="web-test-1">
+      <p class="quiz__q">DNS hazırken yeni TCP ile tek küçük HTTP nesnesi kaç RTT sürer? TLS yok.</p>
+      <button class="quiz__opt" data-correct>2<span class="why">Kurulum ve istek ayrı birer tur.</span></button>
+      <button class="quiz__opt">1<span class="why">TCP kurulumu atlandı.</span></button>
+    </div>
+  </section>
+  <section class="lsec" id="web-3" data-min="3">
+    <h2>Seri mi paralel mi?</h2>
+    <p>Kalıcı olmayan (non-persistent) HTTP her nesneye ayrı bağlantı açar.</p>
+    <div class="box box--example"><strong>Örnek</strong><p>Üç resmi seri almak $4+3\cdot2=10$ RTT tutar. İki eşzamanlı bağlantı varsa resimler iki grupta gelir. Toplam 8 RTT olur. Paralellik DNS süresini kısaltmaz.</p></div>
+  </section>
+  <section class="lsec" id="web-4" data-min="3">
+    <h2>Bağlantıyı koru</h2>
+    <p>Kalıcı HTTP aynı bağlantıyı kullanır.</p>
+    <div class="box box--trap"><strong>Dikkat</strong><p>Ardışık, boru hatsız üç istek için 3 RTT eklenir, toplam 7 olur. HTTP’nin durumsuz (stateless) olması ayrı bir özelliktir. Sunucunun aynı TCP bağlantısını kullanması uygulama oturumunu hatırlamasını gerektirmez.</p></div>
+    <div class="quiz" id="web-test-2">
+      <p class="quiz__q">IP ile erişim var ama alan adı çözülemiyor. İlk neyi kontrol edersin?</p>
+      <button class="quiz__opt">Ethernet hızını<span class="why">Hız tek başına ad çözümleme hatasını açıklamaz.</span></button>
+      <button class="quiz__opt" data-correct>DNS çözümleyicisini<span class="why">Adresin bulunamadığı aşama burada.</span></button>
+    </div>
+    <div data-exam-ref="final-2025-q3"></div>
+  </section>
+</article>
